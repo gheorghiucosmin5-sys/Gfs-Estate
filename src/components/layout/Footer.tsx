@@ -113,7 +113,7 @@ export default function Footer() {
 
         {/* Bara de jos */}
         <div className="border-t border-brand-dark-700 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
-          <p>© 2025 GFS Estate. Toate drepturile rezervate.</p>
+          <p>© 2026 GFS Estate. Toate drepturile rezervate.</p>
           <div className="flex flex-wrap items-center gap-3">
             <Link href="/politica-confidentialitate" className="hover:text-gray-300 transition-colors">
               Politică de confidențialitate

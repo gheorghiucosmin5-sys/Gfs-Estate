@@ -17,7 +17,7 @@ export interface Property {
   yearBuilt: number;
   neighborhood: string;
   address: string;
-  coordinates: { lat: number; lng: number };
+  coordinates?: { lat: number; lng: number };
   badges: BadgeLabel[];
   images: string[];
   agent: string;
@@ -25,4 +25,20 @@ export interface Property {
   description?: string;
 }
 
-export const mockProperties: Property[] = [];
+// Preluate din anunțurile publice GFS Estate de pe Storia (verificate 24.12.2026)
+export const mockProperties: Property[] = [
+  {
+    id: "10642070", slug: "garsoniera-exigent-plaza-faza-2", title: "Garsonieră Exigent Faza 2, priveliște Parcul Liniei, parcare",
+    type: "studio", transaction: "sale", price: 135000, currency: "EUR", pricePerSqm: 3857,
+    surface: 35, rooms: 1, floor: "peste 10 din 12", yearBuilt: 2020, neighborhood: "Militari", address: "Str. Sergent Alexandru Cutieru",
+    badges: [], images: ["/fara-foto.png"], agent: "GFS Estate",
+    features: ["Balcon", "Lift", "Bucătărie separată", "Aer condiționat", "Centrală pe gaz", "Mobilată și utilată"],
+  },
+  {
+    id: "IDJ4a3", slug: "apartament-3-camere-lujerului", title: "Apartament 3 camere Lujerului, 1 minut de metrou, parcare",
+    type: "apartment", transaction: "sale", price: 165000, currency: "EUR", pricePerSqm: 2357,
+    surface: 70, rooms: 3, floor: "3 din 9", yearBuilt: 1966, neighborhood: "Militari", address: "Str. Partizanilor",
+    badges: [], images: ["/fara-foto.png"], agent: "GFS Estate",
+    features: ["Balcon", "Lift", "Bucătărie separată", "Aer condiționat", "Mobilat și utilat"],
+  },
+];

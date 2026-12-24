@@ -79,11 +79,6 @@ function buildListingSchema(property: (typeof mockProperties)[number]) {
       addressRegion: "București",
       addressCountry: "RO",
     },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: property.coordinates.lat,
-      longitude: property.coordinates.lng,
-    },
     offers: {
       "@type": "Offer",
       price: property.price,
@@ -232,9 +227,6 @@ export default function PropertyPage({
                 <div className="rounded-xl overflow-hidden border border-gray-200 h-56 bg-gradient-to-br from-brand-purple-50 to-brand-purple-100 flex flex-col items-center justify-center gap-2">
                   <MapPin className="w-8 h-8 text-brand-purple-400" aria-hidden="true" />
                   <p className="font-medium text-brand-dark-900">{property.neighborhood}, București</p>
-                  <p className="text-xs text-gray-400">
-                    {property.coordinates.lat.toFixed(4)}, {property.coordinates.lng.toFixed(4)}
-                  </p>
                 </div>
               </div>
             </div>

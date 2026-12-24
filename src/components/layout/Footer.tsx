@@ -11,6 +11,7 @@ const servicii = [
 
 const companie = [
   { href: "/despre-noi", label: "Despre GFS Estate" },
+  { href: "/cum-lucram", label: "Cum lucrăm și cât costă" },
   { href: "/contact",    label: "Contact" },
 ];
 

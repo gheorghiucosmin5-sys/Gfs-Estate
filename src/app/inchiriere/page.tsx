@@ -87,6 +87,11 @@ export default function InchirierePage() {
             rapid și sigur — GFS Estate te ajută cu tot suportul juridic inclus.
           </p>
 
+          <p className="mb-6 text-white">
+            Cauți chirie?{" "}
+            <Link href="/profil-chirias" className="text-brand-gold-500 font-semibold underline">Completează fișa de chiriaș</Link>
+          </p>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl">
             <Link href="/proprietati?tip=rent">
               <Button

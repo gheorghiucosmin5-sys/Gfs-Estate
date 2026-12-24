@@ -11,7 +11,6 @@ const servicii = [
 
 const companie = [
   { href: "/despre-noi", label: "Despre GFS Estate" },
-  { href: "/despre-noi#echipa", label: "Echipa noastră" },
   { href: "/contact",    label: "Contact" },
 ];
 
@@ -22,11 +21,8 @@ export default function Footer() {
         <div className="py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Coloana 1 — Brand */}
           <div>
-            <Link href="/" className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-brand-purple-600 flex items-center justify-center">
-                <span className="text-white font-bold text-sm">G</span>
-              </div>
-              <span className="font-serif text-xl font-bold text-white">GFS Estate</span>
+            <Link href="/" className="inline-block mb-4">
+              <img src="/logo-white.png" alt="GFS Estate" width={177} height={48} className="h-12 w-auto" />
             </Link>
             <p className="text-sm leading-relaxed text-gray-400">
               Partenerul dumneavoastră imobiliar în București. Cumpărare, vânzare, închiriere și

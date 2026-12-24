@@ -46,9 +46,7 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
         className="fixed top-0 right-0 bottom-0 z-50 w-80 bg-white shadow-2xl flex flex-col"
       >
         <div className="flex items-center justify-between p-5 border-b border-gray-100">
-          <span className="font-serif text-xl font-bold text-brand-purple-800">
-            GFS Estate
-          </span>
+          <img src="/logo.png" alt="GFS Estate" width={147} height={40} className="h-10 w-auto" />
           <button
             onClick={onClose}
             aria-label="Închide meniul"

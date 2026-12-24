@@ -31,14 +31,7 @@ export default function Header() {
               aria-label="GFS Estate — Acasă"
               className="flex items-center gap-2 shrink-0"
             >
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-brand-purple-800 flex items-center justify-center">
-                  <span className="text-white font-bold text-sm leading-none">G</span>
-                </div>
-                <span className="font-serif text-xl font-bold text-brand-purple-800 hidden sm:block">
-                  GFS Estate
-                </span>
-              </div>
+              <img src="/logo.png" alt="GFS Estate" width={162} height={44} className="h-11 w-auto lg:h-12" />
             </Link>
 
             {/* Nav desktop */}
@@ -64,14 +57,11 @@ export default function Header() {
                 <Phone className="w-4 h-4" aria-hidden="true" />
                 0770 742 476
               </a>
-              <Button
-                variant="primary"
-                size="sm"
-                className="hidden md:inline-flex"
-                aria-label="Solicită consultanță gratuită"
-              >
-                Consultanță gratuită
-              </Button>
+              <Link href="/contact" className="hidden md:inline-flex">
+                <Button variant="primary" size="sm" aria-label="Solicită consultanță gratuită">
+                  Consultanță gratuită
+                </Button>
+              </Link>
               {/* Hamburger mobil */}
               <button
                 onClick={() => setMenuOpen(true)}

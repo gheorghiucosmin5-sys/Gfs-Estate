@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Închirieri în București | GFS Estate",
     description:
-      "Găsim chiriașul potrivit sau proprietatea potrivită. Suport juridic complet, contract standard, plată garantată.",
+      "Găsim chiriașul potrivit sau proprietatea potrivită. Suport juridic complet, contract standard, urmărim plata chiriei.",
   },
 };
 
@@ -41,7 +41,7 @@ const beneficiiProprietar = [
   },
   {
     Icon: Clock,
-    titlu: "Plată garantată",
+    titlu: "Urmărim plata chiriei",
     desc: "Monitorizăm plata chiriei și intervenim prompt la orice întârziere.",
   },
   {

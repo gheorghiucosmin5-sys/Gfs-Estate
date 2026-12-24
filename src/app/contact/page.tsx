@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { Phone, Mail, MapPin, Clock, MessageCircle, Award } from "lucide-react";
+import { Phone, Mail, Clock, MessageCircle } from "lucide-react";
 import Container from "@/components/ui/Container";
 import Card from "@/components/ui/Card";
 import ContactForm from "@/components/forms/ContactForm";
-import { team } from "@/data/team";
 
 export const metadata: Metadata = {
   title: "Contact — GFS Estate",
@@ -13,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contact | GFS Estate",
     description:
-      "Suntem la dispoziția dumneavoastră telefonic, pe WhatsApp, email sau la sediul din București.",
+      "Suntem la dispoziția dumneavoastră telefonic, pe WhatsApp, email în București.",
   },
 };
 
@@ -38,17 +36,9 @@ const infoCanale = [
   {
     Icon: Mail,
     titlu: "Email",
-    valoare: "gfsesatate2@gmail.com",
-    href: "mailto:gfsesatate2@gmail.com",
+    valoare: "gfsestate2@gmail.com",
+    href: "mailto:gfsestate2@gmail.com",
     descriere: "Răspundem în maximum 2 ore",
-  },
-  {
-    Icon: MapPin,
-    titlu: "Sediu",
-    valoare: "Str. Exemplu nr. 10, Sector 1",
-    href: "https://maps.google.com",
-    descriere: "București, România",
-    external: true,
   },
 ];
 
@@ -101,7 +91,7 @@ export default function ContactPage() {
       {/* Canale de contact */}
       <section className="py-10 bg-white border-b border-gray-100">
         <Container>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {infoCanale.map(({ Icon, titlu, valoare, href, descriere, external }) => (
               <a
                 key={titlu}
@@ -176,24 +166,6 @@ export default function ContactPage() {
                 </div>
               </Card>
 
-              {/* Hartă */}
-              <div className="rounded-xl overflow-hidden border border-gray-200 bg-gradient-to-br from-brand-purple-50 to-brand-purple-100 h-56 flex flex-col items-center justify-center gap-2">
-                <MapPin className="w-8 h-8 text-brand-purple-400" aria-hidden="true" />
-                <p className="font-medium text-brand-dark-900 text-sm">
-                  Str. Exemplu nr. 10, Sector 1
-                </p>
-                <p className="text-xs text-gray-400">București, România</p>
-                <a
-                  href="https://maps.google.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs text-brand-purple-700 hover:underline mt-1"
-                  aria-label="Deschide locația în Google Maps"
-                >
-                  Deschide în Google Maps →
-                </a>
-              </div>
-
               {/* WhatsApp CTA */}
               <a
                 href={`https://wa.me/40770742476?text=${encodeURIComponent(
@@ -211,70 +183,6 @@ export default function ContactPage() {
                 </div>
               </a>
             </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Director agenți */}
-      <section className="py-16 bg-white">
-        <Container>
-          <div className="text-center mb-10">
-            <h2 className="font-serif text-3xl font-bold text-brand-dark-900 mb-3">
-              Contactați direct un agent
-            </h2>
-            <p className="text-gray-500 max-w-lg mx-auto">
-              Fiecare agent este specializat pe anumite cartiere — alegeți agentul potrivit
-              pentru zona dumneavoastră de interes.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {team.map((agent) => (
-              <Card key={agent.nume} padding="none" hover>
-                <div className="relative h-48 overflow-hidden rounded-t-xl bg-gray-100">
-                  <Image
-                    src={agent.image}
-                    alt={agent.nume}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="p-4">
-                  <h3 className="font-semibold text-brand-dark-900 text-sm mb-0.5">
-                    {agent.nume}
-                  </h3>
-                  <p className="text-brand-purple-700 text-xs font-medium mb-1">
-                    {agent.titlu}
-                  </p>
-                  <p className="text-xs text-gray-400 mb-3 flex items-center gap-1">
-                    <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
-                    {agent.specializare}
-                  </p>
-                  <p className="text-xs text-gray-400 mb-4 flex items-center gap-1">
-                    <Award className="w-3 h-3 shrink-0 text-brand-gold-500" aria-hidden="true" />
-                    {agent.licenta}
-                  </p>
-                  <div className="flex flex-col gap-2">
-                    <a
-                      href={`tel:${agent.telefon.replace(/\s/g, "")}`}
-                      className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-brand-purple-800 transition-colors"
-                      aria-label={`Sunați agentul ${agent.nume}`}
-                    >
-                      <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      {agent.telefon}
-                    </a>
-                    <a
-                      href={`mailto:${agent.email}`}
-                      className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-brand-purple-800 transition-colors"
-                      aria-label={`Email agent ${agent.nume}`}
-                    >
-                      <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      {agent.email}
-                    </a>
-                  </div>
-                </div>
-              </Card>
-            ))}
           </div>
         </Container>
       </section>

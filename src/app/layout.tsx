@@ -30,19 +30,6 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ro_RO",
     siteName: "GFS Estate",
-    images: [
-      {
-        url: "/og-default.jpg",
-        width: 1200,
-        height: 630,
-        alt: "GFS Estate — Agenție Imobiliară București",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    site: "@GFSEstate",
-    creator: "@GFSEstate",
   },
   alternates: {
     canonical: "https://gfsestate.ro",
@@ -59,22 +46,8 @@ const organizationSchema = {
       description:
         "Agenție imobiliară din București specializată în cumpărare, vânzare, închiriere și administrare de proprietăți rezidențiale și comerciale.",
       url: "https://gfsestate.ro",
-      logo: "https://gfsestate.ro/logo.png",
-      image: "https://gfsestate.ro/og-default.jpg",
       telephone: "+40770742476",
-      email: "gfsesatate2@gmail.com",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Calea Victoriei 100",
-        addressLocality: "București",
-        postalCode: "010094",
-        addressCountry: "RO",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: 44.4393,
-        longitude: 26.0963,
-      },
+      email: "gfsestate2@gmail.com",
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",
@@ -98,10 +71,6 @@ const organizationSchema = {
           name: "România",
         },
       },
-      sameAs: [
-        "https://www.facebook.com/gfsestate",
-        "https://www.instagram.com/gfsestate",
-      ],
     },
   ],
 };

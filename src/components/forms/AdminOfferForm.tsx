@@ -3,8 +3,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useState } from "react";
-import { CheckCircle } from "lucide-react";
+import { openWhatsApp } from "@/lib/whatsapp";
 import Input from "@/components/ui/Input";
 import Select from "@/components/ui/Select";
 import Button from "@/components/ui/Button";
@@ -26,7 +25,6 @@ const schema = z.object({
 type FormData = z.infer<typeof schema>;
 
 export default function AdminOfferForm() {
-  const [submitted, setSubmitted] = useState(false);
 
   const {
     register,
@@ -37,24 +35,10 @@ export default function AdminOfferForm() {
     defaultValues: { _honey: "" },
   });
 
-  const onSubmit = async (data: FormData) => {
+  const onSubmit = (data: FormData) => {
     if (data._honey) return;
-    await new Promise((r) => setTimeout(r, 900));
-    console.log("Cerere ofertă administrare:", data);
-    setSubmitted(true);
+    openWhatsApp("Cerere ofertă administrare", data);
   };
-
-  if (submitted) {
-    return (
-      <div className="text-center py-8">
-        <CheckCircle className="w-12 h-12 text-emerald-500 mx-auto mb-3" aria-hidden="true" />
-        <p className="font-semibold text-brand-dark-900 text-lg mb-2">Cerere trimisă!</p>
-        <p className="text-gray-500">
-          Un specialist GFS Estate vă contactează în maxim 24 de ore cu oferta personalizată.
-        </p>
-      </div>
-    );
-  }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
@@ -159,7 +143,7 @@ export default function AdminOfferForm() {
       </div>
 
       <Button type="submit" fullWidth size="lg" disabled={isSubmitting}>
-        {isSubmitting ? "Se trimite..." : "Solicită oferta personalizată"}
+        Trimite pe WhatsApp
       </Button>
 
       <p className="text-xs text-gray-400 text-center">

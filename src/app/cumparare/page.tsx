@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, FileText, CheckCircle } from "lucide-react";
+import { ArrowRight, CheckCircle } from "lucide-react";
 import Container from "@/components/ui/Container";
-import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
 import PropertyCard from "@/components/property/PropertyCard";
 import CTAStrip from "@/components/sections/CTAStrip";
@@ -51,8 +50,6 @@ const buyingSteps = [
 ];
 
 const avantaje = [
-  "Agenți licențiați ANAISC",
-  "Bază de date exclusivă cu proprietăți",
   "Negociere profesională în interesul tău",
   "Verificare juridică documente",
   "Asistență la notar inclusă",
@@ -137,7 +134,7 @@ export default function CumpararePage() {
               <h2 className="font-serif text-2xl md:text-3xl font-bold text-brand-dark-900 mb-1">
                 Proprietăți de vânzare selectate
               </h2>
-              <p className="text-gray-500">Oferte curente — actualizate zilnic</p>
+              <p className="text-gray-500">Contactați-ne pentru ofertele disponibile</p>
             </div>
             <Link
               href="/proprietati?tip=sale"
@@ -172,12 +169,12 @@ export default function CumpararePage() {
             <Link href="/contact" className="text-brand-purple-700 hover:underline">
               Contactați-ne
             </Link>{" "}
-            pentru oferte personalizate de la băncile partenere GFS Estate.
+            pentru o discuție despre opțiunile de finanțare.
           </p>
         </Container>
       </section>
 
-      {/* De ce GFS Estate + Ghid */}
+      {/* De ce GFS Estate */}
       <section className="py-16 bg-brand-purple-50">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
@@ -198,29 +195,6 @@ export default function CumpararePage() {
               </ul>
             </div>
 
-            <Card padding="lg">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-brand-purple-100 flex items-center justify-center shrink-0">
-                  <FileText className="w-6 h-6 text-brand-purple-800" aria-hidden="true" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-semibold text-brand-dark-900 text-lg mb-2">
-                    Ghidul Complet al Cumpărătorului
-                  </h3>
-                  <p className="text-gray-500 text-sm mb-5">
-                    Tot ce trebuie să știți despre cumpărarea unui imobil în România — acte,
-                    taxe, juridic și negociere. 24 de pagini, complet gratuit.
-                  </p>
-                  <a
-                    href="/ghid-cumparator.pdf"
-                    download
-                    aria-label="Descarcă Ghidul Cumpărătorului în format PDF"
-                  >
-                    <Button variant="secondary">Descarcă gratuit (PDF)</Button>
-                  </a>
-                </div>
-              </div>
-            </Card>
           </div>
         </Container>
       </section>

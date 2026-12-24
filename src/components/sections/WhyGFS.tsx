@@ -1,11 +1,5 @@
 const advantages = [
   {
-    icon: "🏆",
-    title: "Agenți licențiați ANAISC",
-    description:
-      "Toți agenții noștri dețin licențe valabile și respectă codul deontologic al profesiei. Transparență totală, fără surprize.",
-  },
-  {
     icon: "📍",
     title: "Expertiză locală profundă",
     description:

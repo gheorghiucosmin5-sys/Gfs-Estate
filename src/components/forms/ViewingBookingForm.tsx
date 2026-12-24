@@ -3,8 +3,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useState } from "react";
-import { CheckCircle } from "lucide-react";
+import { openWhatsApp } from "@/lib/whatsapp";
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 
@@ -29,7 +28,6 @@ export default function ViewingBookingForm({
 }: {
   propertyTitle: string;
 }) {
-  const [submitted, setSubmitted] = useState(false);
 
   const {
     register,
@@ -40,36 +38,10 @@ export default function ViewingBookingForm({
     defaultValues: { _honey: "" },
   });
 
-  const onSubmit = async (data: FormData) => {
+  const onSubmit = (data: FormData) => {
     if (data._honey) return;
-    await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        subiect: "Vizionare proprietate",
-        mesaj: `Vizionare: ${propertyTitle}. Data preferată: ${data.data ?? "la înțelegere"}. ${data.mesaj ?? ""}`.trim(),
-        ...data,
-      }),
-    }).catch(() => {});
-    setSubmitted(true);
+    openWhatsApp(`Vizionare: ${propertyTitle}`, data);
   };
-
-  if (submitted) {
-    return (
-      <div className="text-center py-6">
-        <CheckCircle
-          className="w-11 h-11 text-emerald-500 mx-auto mb-3"
-          aria-hidden="true"
-        />
-        <p className="font-semibold text-brand-dark-900 mb-1">
-          Cerere trimisă cu succes!
-        </p>
-        <p className="text-gray-500 text-sm">
-          Un agent GFS Estate vă contactează în maxim 2 ore pentru confirmare.
-        </p>
-      </div>
-    );
-  }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-3">
@@ -131,7 +103,7 @@ export default function ViewingBookingForm({
       </div>
 
       <Button type="submit" fullWidth disabled={isSubmitting}>
-        {isSubmitting ? "Se trimite..." : "Programează vizionarea"}
+        Trimite pe WhatsApp
       </Button>
 
       <p className="text-xs text-gray-400 text-center leading-relaxed">

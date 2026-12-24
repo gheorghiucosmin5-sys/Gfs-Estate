@@ -118,7 +118,7 @@ export default function MortgageCalculator() {
 
         <p className="text-brand-purple-400 text-xs mt-6 leading-relaxed">
           Calculul este orientativ. Contactați-ne pentru oferte personalizate de la
-          băncile partenere GFS Estate.
+          echipa GFS Estate.
         </p>
       </div>
     </div>

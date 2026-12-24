@@ -14,7 +14,6 @@ const navLinks = [
   { href: "/administrare", label: "Administrare" },
   { href: "/proprietati",  label: "Proprietăți" },
   { href: "/despre-noi",   label: "Despre noi" },
-  { href: "/blog",         label: "Blog" },
   { href: "/contact",      label: "Contact" },
 ];
 

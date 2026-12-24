@@ -3,8 +3,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useState } from "react";
-import { CheckCircle } from "lucide-react";
+import { openWhatsApp } from "@/lib/whatsapp";
 import Input from "@/components/ui/Input";
 import Select from "@/components/ui/Select";
 import Button from "@/components/ui/Button";
@@ -39,7 +38,6 @@ const schema = z.object({
 type FormData = z.infer<typeof schema>;
 
 export default function ValuationForm() {
-  const [submitted, setSubmitted] = useState(false);
 
   const {
     register,
@@ -50,41 +48,10 @@ export default function ValuationForm() {
     defaultValues: { _honey: "" },
   });
 
-  const [serverError, setServerError] = useState<string | null>(null);
-
-  const onSubmit = async (data: FormData) => {
+  const onSubmit = (data: FormData) => {
     if (data._honey) return;
-    setServerError(null);
-    try {
-      const res = await fetch("/api/valuation", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) {
-        const json = await res.json().catch(() => ({}));
-        throw new Error(json.message ?? "Eroare la trimitere. Încercați din nou.");
-      }
-      setSubmitted(true);
-    } catch (err) {
-      setServerError(err instanceof Error ? err.message : "Eroare necunoscută.");
-    }
+    openWhatsApp("Cerere de evaluare", data);
   };
-
-  if (submitted) {
-    return (
-      <div className="text-center py-10">
-        <CheckCircle className="w-14 h-14 text-emerald-500 mx-auto mb-4" aria-hidden="true" />
-        <h3 className="font-serif text-2xl font-bold text-brand-dark-900 mb-2">
-          Cerere trimisă cu succes!
-        </h3>
-        <p className="text-gray-600 max-w-md mx-auto">
-          Un agent GFS Estate vă va contacta în maxim 2 ore pentru a programa
-          evaluarea gratuită a proprietății dumneavoastră.
-        </p>
-      </div>
-    );
-  }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
@@ -209,14 +176,8 @@ export default function ValuationForm() {
         </div>
       </div>
 
-      {serverError && (
-        <div className="rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700" role="alert">
-          {serverError}
-        </div>
-      )}
-
       <Button type="submit" fullWidth size="lg" disabled={isSubmitting}>
-        {isSubmitting ? "Se trimite cererea..." : "Solicită evaluarea gratuită"}
+        Trimite pe WhatsApp
       </Button>
 
       <p className="text-xs text-gray-400 text-center leading-relaxed">

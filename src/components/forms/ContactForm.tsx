@@ -3,8 +3,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useState } from "react";
-import { CheckCircle } from "lucide-react";
+import { openWhatsApp } from "@/lib/whatsapp";
 import Input from "@/components/ui/Input";
 import Select from "@/components/ui/Select";
 import Button from "@/components/ui/Button";
@@ -25,8 +24,6 @@ const schema = z.object({
 type FormData = z.infer<typeof schema>;
 
 export default function ContactForm() {
-  const [submitted, setSubmitted] = useState(false);
-  const [serverError, setServerError] = useState<string | null>(null);
 
   const {
     register,
@@ -37,43 +34,10 @@ export default function ContactForm() {
     defaultValues: { _honey: "" },
   });
 
-  const onSubmit = async (data: FormData) => {
+  const onSubmit = (data: FormData) => {
     if (data._honey) return;
-    setServerError(null);
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-
-      if (!res.ok) {
-        const json = await res.json().catch(() => ({}));
-        throw new Error(
-          json.message ?? "A apărut o eroare. Vă rugăm să încercați din nou."
-        );
-      }
-
-      setSubmitted(true);
-    } catch (err) {
-      setServerError(err instanceof Error ? err.message : "Eroare necunoscută.");
-    }
+    openWhatsApp("Mesaj de pe site", data);
   };
-
-  if (submitted) {
-    return (
-      <div className="text-center py-12">
-        <CheckCircle className="w-14 h-14 text-emerald-500 mx-auto mb-4" aria-hidden="true" />
-        <h3 className="font-serif text-2xl font-bold text-brand-dark-900 mb-2">
-          Mesaj trimis cu succes!
-        </h3>
-        <p className="text-gray-500 max-w-sm mx-auto">
-          Un agent GFS Estate vă contactează în maximum 2 ore în ziua lucrătoare.
-        </p>
-      </div>
-    );
-  }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
@@ -152,14 +116,8 @@ export default function ContactForm() {
         )}
       </div>
 
-      {serverError && (
-        <div className="rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700" role="alert">
-          {serverError}
-        </div>
-      )}
-
       <Button type="submit" fullWidth size="lg" disabled={isSubmitting}>
-        {isSubmitting ? "Se trimite..." : "Trimite mesajul"}
+        Trimite pe WhatsApp
       </Button>
 
       <p className="text-xs text-gray-400 text-center leading-relaxed">

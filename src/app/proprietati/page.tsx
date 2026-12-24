@@ -6,7 +6,7 @@ import PropertiesListing from "@/components/property/PropertiesListing";
 export const metadata: Metadata = {
   title: "Proprietăți disponibile în București",
   description:
-    "Descoperă apartamente, case și garsoniere de vânzare sau închiriere în București — Floreasca, Dorobanți, Pipera, Cotroceni și alte cartiere. Oferte actualizate zilnic de GFS Estate.",
+    "Descoperă apartamente, case și garsoniere de vânzare sau închiriere în București — Floreasca, Dorobanți, Pipera, Cotroceni și alte cartiere.",
   openGraph: {
     title: "Proprietăți disponibile în București | GFS Estate",
     description:
@@ -27,8 +27,7 @@ export default function ProprietatiPage() {
             Proprietăți disponibile în București
           </h1>
           <p className="text-brand-purple-200 text-lg max-w-2xl leading-relaxed">
-            Descoperă cele mai bune oferte de apartamente, case și garsoniere —
-            actualizate zilnic de echipa GFS Estate.
+            Apartamente, case și garsoniere în București, prin echipa GFS Estate.
           </p>
         </Container>
       </section>

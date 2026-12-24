@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { neighborhoods } from "@/data/neighborhoods";
-import { MapPin, TrendingUp } from "lucide-react";
+import { MapPin } from "lucide-react";
 
 export default function NeighborhoodsGrid() {
   return (
@@ -30,21 +30,11 @@ export default function NeighborhoodsGrid() {
                   {n.name}
                 </h3>
               </div>
-              <span className="text-xs font-medium bg-brand-purple-50 text-brand-purple-700 px-2 py-1 rounded-full">
-                {n.count} proprietăți
-              </span>
             </div>
 
             {n.description && (
               <p className="text-sm text-gray-500 mb-4 line-clamp-2">{n.description}</p>
             )}
-
-            <div className="flex items-center gap-2 text-sm">
-              <TrendingUp className="w-4 h-4 text-brand-gold-500" aria-hidden="true" />
-              <span className="text-gray-600">
-                {n.priceMin.toLocaleString("ro-RO")} – {n.priceMax.toLocaleString("ro-RO")} EUR/mp
-              </span>
-            </div>
 
             <p className="mt-4 text-sm font-semibold text-brand-purple-700 group-hover:text-brand-purple-900 transition-colors">
               Vezi proprietățile din acest cartier →

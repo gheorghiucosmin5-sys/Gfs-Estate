@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, Clock } from "lucide-react";
 import Container from "@/components/ui/Container";
 
 const servicii = [
@@ -12,7 +12,6 @@ const servicii = [
 const companie = [
   { href: "/despre-noi", label: "Despre GFS Estate" },
   { href: "/despre-noi#echipa", label: "Echipa noastră" },
-  { href: "/blog",       label: "Blog imobiliar" },
   { href: "/contact",    label: "Contact" },
 ];
 
@@ -91,17 +90,13 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="mailto:gfsesatate2@gmail.com"
-                  aria-label="Email: gfsesatate2@gmail.com"
+                  href="mailto:gfsestate2@gmail.com"
+                  aria-label="Email: gfsestate2@gmail.com"
                   className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
                 >
                   <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  gfsesatate2@gmail.com
+                  gfsestate2@gmail.com
                 </a>
-              </li>
-              <li className="flex items-start gap-2 text-sm text-gray-400">
-                <MapPin className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-                Str. Exemplu nr. 10, Sector 1, București
               </li>
               <li className="flex items-center gap-2 text-sm text-gray-400">
                 <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -132,7 +127,6 @@ export default function Footer() {
               ANPC
             </a>
           </div>
-          <p>Licență ANAISC nr. XXXX. Agenție imobiliară autorizată.</p>
         </div>
       </Container>
     </footer>

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const rentProperties = mockProperties.filter((p) => p.transaction === "rent").slice(0, 3);
 
 const procesChirias = [
-  { nr: "1", titlu: "Caută și filtrează", desc: "Filtrează după cartier, preț și număr de camere din portofoliul nostru actualizat zilnic." },
+  { nr: "1", titlu: "Caută și filtrează", desc: "Filtrează după cartier, preț și număr de camere." },
   { nr: "2", titlu: "Programează vizionarea", desc: "Organizăm vizionarea la o oră convenabilă, inclusiv în weekend." },
   { nr: "3", titlu: "Verificăm actele", desc: "Verificăm că proprietatea este liberă de sarcini și că proprietarul deține actele necesare." },
   { nr: "4", titlu: "Semnăm contractul", desc: "Contract standard, clar și echitabil. Explicăm fiecare clauză înainte de semnare." },
@@ -121,7 +121,7 @@ export default function InchirierePage() {
               <h2 className="font-serif text-2xl md:text-3xl font-bold text-brand-dark-900 mb-1">
                 Apartamente și case disponibile
               </h2>
-              <p className="text-gray-500">Oferte curente — actualizate zilnic</p>
+              <p className="text-gray-500">Contactați-ne pentru ofertele disponibile</p>
             </div>
             <Link
               href="/proprietati?tip=rent"

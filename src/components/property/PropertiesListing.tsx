@@ -176,7 +176,7 @@ export default function PropertiesListing() {
         ) : (
           <div className="text-center py-20">
             <p className="text-gray-500 text-lg mb-4">
-              Nu am găsit proprietăți cu criteriile selectate.
+              Contactați-ne la 0770 742 476 pentru ofertele disponibile.
             </p>
             <button
               onClick={clearAllFilters}

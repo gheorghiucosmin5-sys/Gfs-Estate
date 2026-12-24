@@ -165,17 +165,6 @@ export default function VanzarePage() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-8 p-5 bg-white rounded-xl border border-brand-purple-100">
-                <p className="text-sm text-gray-500 italic">
-                  &ldquo;Am vândut apartamentul în 22 de zile, la prețul pe care mi l-am dorit.
-                  Fotografiile profesionale și promovarea pe toate platformele au făcut
-                  diferența.&rdquo;
-                </p>
-                <p className="mt-3 text-sm font-semibold text-brand-dark-900">Elena D.</p>
-                <p className="text-xs text-gray-400">
-                  Vânzătoare apartament 3 camere, Dorobanți
-                </p>
-              </div>
             </div>
 
             {/* Dreapta — formular */}
